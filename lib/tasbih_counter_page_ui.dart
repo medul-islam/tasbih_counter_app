@@ -30,6 +30,7 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
     });
   }
 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -88,11 +89,6 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
                           SizedBox(height: 40),
                           Text("Counter Value"),
                           SizedBox(height: 30),
-                          CustomToggle(
-                            onChanged: (value) {
-                              print("Switch is $value");
-                            },
-                          ),
                           SizedBox(height: 40),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -113,7 +109,7 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
                               SoftButton(
                                 width: 110,
                                 onPressed: () {
-                                  print("Stop pressed");
+
                                 },
                                 child:Text(
                                   "Start",
