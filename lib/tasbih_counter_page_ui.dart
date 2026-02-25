@@ -73,7 +73,9 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Tasbih Counter App"),),
+      appBar: AppBar(actions: [
+
+      ],),
       body: Container(
         child: Center(
           child: SafeArea(
@@ -219,44 +221,43 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
 
                   /// 🔹 Theme List
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 58.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        Container(
-                          height: 155,
-                          width: 100,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            image: const DecorationImage(
-                              image: AssetImage("assets/images/theme_2.png"),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
+                        Expanded(
                           child: Container(
+                            height:155,
+                            margin: EdgeInsets.symmetric(horizontal: 8),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: Color(0xFF000000).withOpacity(0.72),
+                              borderRadius: BorderRadius.circular(8),
+                              image: const DecorationImage(
+                                image: AssetImage("assets/images/theme_2.png"),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            foregroundDecoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              color: Colors.black.withOpacity(0.72),
                             ),
                           ),
                         ),
-                        Container(
-                          height: 155,
-                          width:100,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                            image: const DecorationImage(
-                              image: AssetImage("assets/images/theme_3.png"),
-                              fit: BoxFit.cover,
+                        Expanded(
+                          child: Container(
+                            height: 155,
+                            margin: EdgeInsets.symmetric(horizontal: 8),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              image: const DecorationImage(
+                                image: AssetImage("assets/images/theme_3.png"),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            foregroundDecoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              color: Color(0xFF183282).withOpacity(0.72),
                             ),
                           ),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(10),
-                              color: Color(0xFF764CA5).withOpacity(0.85),
-                          ),
                         ),
-                        )
                       ],
                     ),
                   ),
