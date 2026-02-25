@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:tasbih_counter_app/widget/switch_widgets.dart';
 import 'package:tasbih_counter_app/widget/toggle_Switch.dart';
@@ -16,18 +18,56 @@ class TasbihCounterPage extends StatefulWidget {
 
 class TasbihCounterPageUI extends State<TasbihCounterPage>{
 
-  bool isOn = false;
+  int counterNumber = 0;
+  int seconds = 0;
+  bool isRunning = false;
+  Timer? timer;
 
-  void startPressed(){
+  void toggleSwitch() {
     setState(() {
-      isOn = true;
+      isRunning = !isRunning;
+    });
+
+    if (isRunning) {
+      startFunction();
+    } else {
+      pauseFunction();
+    }
+  }
+  ///start function
+  void startFunction() {
+    timer = Timer.periodic(Duration(seconds: 1), (t) {
+      setState(() {
+        seconds++;
+      });
+    });
+  }
+  /// Pause Function
+  void pauseFunction() {
+    timer?.cancel();
+
+    setState(() {
+      isRunning = false;
+    });
+  }
+  ///reset function
+
+  void resetFunction() {
+    timer?.cancel();
+
+    setState(() {
+      isRunning = false;
+      counterNumber = 0;
+      seconds = 0;
     });
   }
 
-  void stopPressed(){
-    setState(() {
-      isOn = false;
-    });
+  String formatTime(int totalSeconds) {
+    int hours = totalSeconds ~/ 3600;
+    int minutes = (totalSeconds % 3600) ~/ 60;
+    int seconds = totalSeconds % 60;
+
+    return "$hours:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}";
   }
 
   @override
@@ -71,12 +111,26 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
                             ),
                           ),
 
-                          const SizedBox(height: 20),
+                          SizedBox(height: 20),
 
                           /// Timer Image
-                          Text("Timer"),
+                          Container(
+                            padding: EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: Colors.white.withOpacity(0.8),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            child: Text(
+                              formatTime(seconds),
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.purple,
+                              ),
+                            ),
+                          ),
 
-                           SizedBox(height: 30),
+                           SizedBox(height: 20),
 
                           /// Title
                           Center(
@@ -86,13 +140,23 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
                             ),
                           ),
                           SizedBox(height: 40),
-                          Text("Counter Value"),
+
+                          Text(counterNumber.toString()),
+
                           SizedBox(height: 30),
-                          CustomToggle(
-                            onChanged: (value) {
-                              print("Switch is $value");
+
+                          /// Toggle Switch
+                          CustomToggleSwitch(
+                            isRunning: isRunning,
+                            onCounterTap: () {
+                              if (!isRunning) return;
+
+                              setState(() {
+                                counterNumber++;
+                              });
                             },
                           ),
+
                           SizedBox(height: 40),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -103,31 +167,32 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
                                   color: Color(0xFFF5F5F5).withOpacity(0.9)
                                 ),
                               ),
+
+                              ///reset button
                               SoftButton(
-                                onPressed: () {
-                                  print("Refresh pressed");
-                                },
+                                onPressed: resetFunction,
                                 child: Image.asset("assets/images/restart_icon.png"),
                               ),
 
-                              SoftButton(
-                                width: 110,
-                                onPressed: () {
-                                  print("Stop pressed");
-                                },
-                                child:Text(
-                                  "Start",
-                                  style: TextStyle(
-                                    color: Colors.deepPurple,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ),
+                              ///start function
 
                               SoftButton(
-                                onPressed: () {
-                                  print("Pause pressed");
+                                onPressed:(){
+                                  if(isRunning) return;
+
+                                  setState(() {
+                                    isRunning = true;
+                                  });
+
+                                  startFunction();
                                 },
+                                child: Text("Start"),
+                              ),
+
+                              /// Pause Function
+
+                              SoftButton(
+                                onPressed: pauseFunction,
                                 child: Image.asset("assets/images/pause_button_icon.png"),
                               ),
                             ],
@@ -170,16 +235,16 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
                           ),
                           child: Container(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(24),
+                              borderRadius: BorderRadius.circular(10),
                               color: Color(0xFF000000).withOpacity(0.72),
                             ),
                           ),
                         ),
                         Container(
                           height: 155,
-                          width: 100,
+                          width:100,
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
+                            borderRadius: BorderRadius.circular(10),
                             image: const DecorationImage(
                               image: AssetImage("assets/images/theme_3.png"),
                               fit: BoxFit.cover,
@@ -187,7 +252,7 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
                           ),
                           child: Container(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(24),
+                              borderRadius: BorderRadius.circular(10),
                               color: Color(0xFF764CA5).withOpacity(0.85),
                           ),
                         ),
@@ -200,7 +265,7 @@ class TasbihCounterPageUI extends State<TasbihCounterPage>{
             ),
           ),
         ),
-      )
+      ),
     );
   }
 

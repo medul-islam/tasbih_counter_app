@@ -1,63 +1,40 @@
 import 'package:flutter/material.dart';
 
-class CustomToggle extends StatefulWidget {
-  final Function(bool)? onChanged;
+class CustomToggleSwitch extends  StatelessWidget {
+  final bool isRunning;
+  final VoidCallback onCounterTap;
 
-  const CustomToggle({super.key, this.onChanged});
-
-  @override
-  State<CustomToggle> createState() => _CustomToggleState();
-}
-
-class _CustomToggleState extends State<CustomToggle> {
-  bool isOn = false;
-
-  void toggle() {
-    setState(() {
-      isOn = !isOn;
-    });
-
-    widget.onChanged?.call(isOn); // value return করবে
-  }
+  const CustomToggleSwitch({
+    super.key,
+    required this.isRunning,
+    required this.onCounterTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          isOn = !isOn;
-        });
-      },
-      child: Container(
-        width: 160,
-        height: 70,
-        padding: const EdgeInsets.all(6),
-
-        /// 🔥 Background Color
-        decoration: BoxDecoration(
-          color: isOn ? Colors.green : Colors.deepPurple,
-          borderRadius: BorderRadius.circular(40),
-        ),
-
-        child: Stack(
-          children: [
-
-            /// ⚪ Sliding Circle
-            AnimatedAlign(
-              duration: const Duration(milliseconds: 300),
-              alignment:
-              isOn ? Alignment.centerRight : Alignment.centerLeft,
-
-              child: Container(
-                width: 58,
-                height: 58,
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  shape: BoxShape.circle,
-                ),
-              ),
+    return AnimatedContainer(
+      duration: Duration(milliseconds: 300),
+      width: 120,
+      height: 60,
+      padding: EdgeInsets.all(6),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(40),
+        color: isRunning ? Colors.purple : Colors.black54,
+      ),
+      child: AnimatedAlign(
+        duration: Duration(milliseconds: 300),
+        alignment:
+        isRunning ? Alignment.centerRight : Alignment.centerLeft,
+        child: GestureDetector(
+          onTap: onCounterTap,   // 👈 এখানে change
+          child: Container(
+            width: 45,
+            height: 45,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: Colors.white,
             ),
-          ],
+          ),
         ),
       ),
     );
